@@ -31,7 +31,8 @@ Skill.propTypes = {
 
 const About = () => {
   return (
-    <main className="about">
+    <section id="sobre" className="about" aria-labelledby="about-title">
+      <h2 id="about-title" className="aboutTitle">Sobre mim</h2>
       <div className="profileFrame">
         <img src={profilePhoto} alt="Erik Ferreira" />
       </div>
@@ -52,15 +53,15 @@ const About = () => {
       <section className="technologySection" aria-labelledby="technology-title">
         <div className="technologyHeading">
           <span>STACK</span>
-          <h1 id="technology-title">Tecnologias</h1>
+          <h3 id="technology-title">Tecnologias</h3>
         </div>
 
         <div className="technologyGrid">
           <article className="technologyCard">
             <span className="cardNumber">01</span>
-            <h2>Desenvolvimento</h2>
+            <h4>Desenvolvimento</h4>
 
-            <h3>Back-end</h3>
+            <h5>Back-end</h5>
             <div className="skillList">
               <Skill icon={<FaJava />} name="Java" className="java" />
               <Skill icon={<SiSpringboot />} name="Spring Boot" className="spring" />
@@ -77,7 +78,7 @@ const About = () => {
               <Skill icon={<SiApachemaven />} name="Maven" className="maven" />
             </div>
 
-            <h3>Front-end</h3>
+            <h5>Front-end</h5>
             <div className="skillList">
               <Skill icon={<FaReact />} name="React" className="react" />
             </div>
@@ -85,7 +86,7 @@ const About = () => {
 
           <article className="technologyCard">
             <span className="cardNumber">02</span>
-            <h2>Dados</h2>
+            <h4>Dados</h4>
             <p className="cardDescription">Persistência relacional e NoSQL.</p>
             <div className="skillList">
               <Skill icon={<SiPostgresql />} name="PostgreSQL" className="postgresql" />
@@ -95,7 +96,7 @@ const About = () => {
 
           <article className="technologyCard">
             <span className="cardNumber">03</span>
-            <h2>Infraestrutura &amp; Qualidade</h2>
+            <h4>Infraestrutura &amp; Qualidade</h4>
             <p className="cardDescription">
               Documentação, automação, containers e testes.
             </p>
@@ -114,7 +115,7 @@ const About = () => {
           </article>
         </div>
       </section>
-    </main>
+    </section>
   );
 };
 

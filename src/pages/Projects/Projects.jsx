@@ -1,4 +1,5 @@
 import PropTypes from "prop-types";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import Marquee from "react-fast-marquee";
 import { IoLogoJavascript } from "react-icons/io";
 import {
@@ -21,7 +22,8 @@ import {
 } from "react-icons/si";
 import projeto from "../../assets/Projeto.png";
 import projetoMobile from "../../assets/ProjetoMobile.png";
-import stockSyncImage from "../../assets/stocksync-architecture.svg";
+import stockSyncVideo from "../../assets/stocksync-apresentacao.mp4";
+import stockSyncPoster from "../../assets/stocksync-poster-cinza.webp";
 import "./Projects.css";
 
 const technologyPropType = PropTypes.shape({
@@ -50,10 +52,10 @@ const movflxTechnologies = [
 
 const projects = [
   {
+    id: "stocksync",
     name: "StockSync",
-    image: stockSyncImage,
-    imageAlt:
-      "Diagrama do StockSync conectando estoque, API Java e marketplace",
+    video: stockSyncVideo,
+    poster: stockSyncPoster,
     description: (
       <>
         API REST multi-marketplace com{" "}
@@ -96,8 +98,6 @@ const TechnologyCarousel = ({ technologies }) => (
     <Marquee
       pauseOnHover
       autoFill
-      gradient
-      gradientColor="rgb(0, 0, 0)"
       speed={35}
     >
       {technologies.map(({ label, icon }) => (
@@ -114,49 +114,137 @@ TechnologyCarousel.propTypes = {
   technologies: PropTypes.arrayOf(technologyPropType).isRequired,
 };
 
-const ProjectCard = ({ project, index }) => (
-  <article className="projectCard">
-    <div className="projectImage">
-      <picture>
-        {project.mobileImage && (
-          <source media="(max-width: 768px)" srcSet={project.mobileImage} />
+const ProjectVideo = ({ project }) => {
+  const videoRef = useRef(null);
+
+  useLayoutEffect(() => {
+    videoRef.current.volume = 0.3;
+  }, []);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!("IntersectionObserver" in window)) return;
+
+    let timer;
+    let wasInView = false;
+    let autoplayAttempted = false;
+
+    function pauseWhenTabHidden() {
+      if (!document.hidden) return;
+      window.clearTimeout(timer);
+      video.pause();
+    }
+
+    const observer = new IntersectionObserver(([entry]) => {
+      window.clearTimeout(timer);
+      if (entry.isIntersecting) {
+        wasInView = true;
+      } else if (wasInView) {
+        video.pause();
+        wasInView = false;
+      }
+
+      if (entry.intersectionRatio < 0.55 || autoplayAttempted || document.hidden) return;
+
+      timer = window.setTimeout(() => {
+        autoplayAttempted = true;
+        if (!video.paused || video.played.length > 0) return;
+
+        // Browsers may require a click before allowing playback with sound.
+        video.play().catch((error) => {
+          if (error.name !== "NotAllowedError") return;
+          video.muted = true;
+          video.play().catch(() => { video.muted = false; });
+        });
+      }, 350);
+    }, { threshold: [0, 0.55] });
+    observer.observe(video);
+    document.addEventListener("visibilitychange", pauseWhenTabHidden);
+    return () => {
+      observer.disconnect();
+      window.clearTimeout(timer);
+      document.removeEventListener("visibilitychange", pauseWhenTabHidden);
+    };
+  }, []);
+
+  return (
+    <video
+      id="stocksync-video"
+      ref={videoRef}
+      src={project.video}
+      poster={project.poster}
+      aria-label={`Apresentação do ${project.name}`}
+      controls
+      playsInline
+      preload="metadata"
+      width={1280}
+      height={720}
+    />
+  );
+};
+
+ProjectVideo.propTypes = {
+  project: PropTypes.shape({
+    name: PropTypes.string.isRequired,
+    video: PropTypes.string.isRequired,
+    poster: PropTypes.string.isRequired,
+  }).isRequired,
+};
+
+const ProjectCard = ({ project, index }) => {
+  const featured = project.id === "stocksync";
+
+  return (
+    <article className={featured ? "projectCard featuredProjectCard" : "projectCard"} id={project.id}>
+      <div className="projectImage">
+        {project.video ? (
+          <ProjectVideo project={project} />
+        ) : (
+          <picture>
+            {project.mobileImage && (
+              <source media="(max-width: 768px)" srcSet={project.mobileImage} />
+            )}
+            <img src={project.image} alt={project.imageAlt} />
+          </picture>
         )}
-        <img src={project.image} alt={project.imageAlt} />
-      </picture>
-    </div>
-
-    <div className="projectInfo">
-      <span className="projectNumber">PROJETO {String(index + 1).padStart(2, "0")}</span>
-      <h2>{project.name}</h2>
-      <p>{project.description}</p>
-      <TechnologyCarousel technologies={project.technologies} />
-
-      <div className="projectButtons">
-        <a href={project.accessUrl} target="_blank" rel="noopener noreferrer">
-          <FaExternalLinkAlt />
-          {project.accessLabel}
-        </a>
-        <a
-          href={project.repositoryUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="repositoryButton"
-        >
-          <BiLogoGithub />
-          REPOSITÓRIO
-        </a>
       </div>
-    </div>
-  </article>
-);
+
+      <div className="projectInfo">
+        <span className="projectNumber">{featured ? "Projeto de destaque" : `PROJETO ${String(index + 1).padStart(2, "0")}`}</span>
+        <h3 className={featured ? "textShine" : undefined}>{project.name}</h3>
+        <p>{project.description}</p>
+        <TechnologyCarousel technologies={project.technologies} />
+
+        <div className="projectButtons">
+          <a href={project.accessUrl} target="_blank" rel="noopener noreferrer">
+            <FaExternalLinkAlt />
+            {project.accessLabel}
+          </a>
+          <a
+            href={project.repositoryUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="repositoryButton"
+          >
+            <BiLogoGithub />
+            REPOSITÓRIO
+          </a>
+        </div>
+      </div>
+    </article>
+  );
+};
 
 ProjectCard.propTypes = {
   index: PropTypes.number.isRequired,
   project: PropTypes.shape({
+    id: PropTypes.string,
     name: PropTypes.string.isRequired,
-    image: PropTypes.string.isRequired,
+    image: PropTypes.string,
     mobileImage: PropTypes.string,
-    imageAlt: PropTypes.string.isRequired,
+    imageAlt: PropTypes.string,
+    video: PropTypes.string,
+    poster: PropTypes.string,
     description: PropTypes.node.isRequired,
     technologies: PropTypes.arrayOf(technologyPropType).isRequired,
     accessUrl: PropTypes.string.isRequired,
@@ -166,11 +254,10 @@ ProjectCard.propTypes = {
 };
 
 const Projects = () => (
-  <main className="projectsPage">
+  <section id="projetos" className="projectsPage" aria-labelledby="projects-title">
     <header className="projectsHeader">
       <span>MEU TRABALHO</span>
-      <h1>Projetos</h1>
-      <p>Aplicações que transformam regras de negócio em soluções funcionais.</p>
+      <h2 id="projects-title">Projetos</h2>
     </header>
 
     <section className="projectsList" aria-label="Lista de projetos">
@@ -178,7 +265,7 @@ const Projects = () => (
         <ProjectCard project={project} index={index} key={project.name} />
       ))}
     </section>
-  </main>
+  </section>
 );
 
 export default Projects;

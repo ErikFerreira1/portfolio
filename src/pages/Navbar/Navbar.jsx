@@ -1,79 +1,34 @@
-import { Link } from "react-router-dom";
-import {
-  BiHomeAlt,
-  BiEnvelope,
-  BiLogoGithub,
-  BiLogoLinkedin,
-  BiUserCircle,
-} from "react-icons/bi";
-import { MdWorkOutline } from "react-icons/md";
+import { BiEnvelope, BiLogoGithub, BiLogoLinkedin } from "react-icons/bi";
+import playStockSync from "../../playStockSync.js";
 import "./Navbar.css";
 
-const Navbar = () => {
+export default function Navbar() {
   return (
-    <nav className="navbar">
-      <Link className="navLogo" to="/" aria-label="Ir para o início">
-        EF
-      </Link>
+    <nav className="navbar" aria-label="Navegação principal">
+      <div className="navContent">
+        <a className="navLogo" href="#inicio" aria-label="Erik Ferreira, início">
+          <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" width="32" height="32" />
+        </a>
 
-      <div>
-        <ul className="navLinks">
-          <li>
-            <Link to="/">
-              <BiHomeAlt />
-              <span className="tooltip">Início</span>
-            </Link>
-          </li>
-          <li>
-            <Link to="/About">
-              <BiUserCircle />
-              <span className="tooltip">Sobre mim</span>
-            </Link>
-          </li>
-          <li>
-            <Link to="/Projects">
-              <MdWorkOutline />
-              <span className="tooltip">Projetos</span>
-            </Link>
-          </li>
-        </ul>
-      </div>
+        <div className="navLinks">
+          <a href="#inicio">Início</a>
+          <a href="#sobre">Sobre</a>
+          <a href="#projetos" onClick={playStockSync}>Projetos</a>
+          <a href="#contato">Contato</a>
+        </div>
 
-      <div className="social">
-        <ul className="navLinksSocial">
-          <li>
-            <a
-              href="https://github.com/ErikFerreira1"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <BiLogoGithub />
-              <span className="tooltip">GitHub</span>
-            </a>
-          </li>
-          <li>
-            <a
-              href="https://www.linkedin.com/in/erik-ferreira-b2287a285/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <BiLogoLinkedin />
-              <span className="tooltip">LinkedIn</span>
-            </a>
-          </li>
-          <li>
-            <a
-              href="mailto:erikferreira03@outlook.com"
-              aria-label="Enviar e-mail para Erik Ferreira"
-            >
-              <BiEnvelope />
-              <span className="tooltip">erikferreira03@outlook.com</span>
-            </a>
-          </li>
-        </ul>
+        <div className="navLinksSocial">
+          <a href="https://github.com/ErikFerreira1" target="_blank" rel="noreferrer" aria-label="GitHub">
+            <BiLogoGithub />
+          </a>
+          <a href="https://www.linkedin.com/in/erik-ferreira-b2287a285/" target="_blank" rel="noreferrer" aria-label="LinkedIn">
+            <BiLogoLinkedin />
+          </a>
+          <a href="mailto:erikferreira03@outlook.com" aria-label="E-mail">
+            <BiEnvelope />
+          </a>
+        </div>
       </div>
     </nav>
   );
-};
-
-export default Navbar;
+}

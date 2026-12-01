@@ -1,136 +1,76 @@
-@keyframes shine {
-  to {
-    background-position: 200% center;
-  }
+.homeSpotlight {
+  box-sizing: border-box;
+  padding-inline: clamp(14px, 4vw, 64px);
+  color: #fff;
+  font-family: "Raleway", sans-serif;
 }
 
-.titleHome {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  height: 80vh;
-  padding-left: 70px;
+.homeSpotlightIntro {
+  min-height: 100svh;
+  box-sizing: border-box;
+  padding-block: 24px;
+  display: grid;
+  grid-template-rows: 1fr auto 1fr;
+  place-items: center;
   text-transform: uppercase;
-  color: white;
 }
-.titleHome > h1 {
-  text-align: start;
-  width: 790px;
-  font-weight: 400;
-  font-size: 35px;
-  margin: 0px;
-}
-.titleHome > h2 {
-  font-weight: 400;
-  font-size: 60px;
-  margin: 0px;
-}
-.titleHome > h3 {
-  font-weight: 400;
-  font-size: 35px;
-  text-align: center;
-  margin: 0px;
-}
-.titleHome > h2 > strong,
-.titleHome > h3 > strong {
-  font-weight: 500;
-  text-transform: uppercase;
 
-  background: linear-gradient(
-    to left,
-    #71717a 20%,
-    #b3b3b3 40%,
-    #f2f2f2 60%,
-    #71717a 80%
-  );
-  background-size: 200% auto;
+.homeIntroText { max-width: 100%; grid-row: 2; }
 
-  color: #000;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-
-  animation: shine 2s linear infinite;
-  @keyframes shine {
-    to {
-      background-position: 200% center;
-    }
-  }
-}
-article {
-  display: flex;
-  justify-content: center;
+.featuredProjectLink {
+  grid-row: 3;
+  align-self: start;
+  display: inline-flex;
   align-items: center;
+  gap: 14px;
+  min-height: 48px;
+  box-sizing: border-box;
+  margin-top: clamp(16px, 4vh, 30px);
+  padding: 6px 7px 6px 17px;
+  border: 1px solid #4e4e4e;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #2b2b2b, #141414 70%);
+  box-shadow: inset 0 1px 0 #ffffff14, 0 8px 24px #0008;
+  color: #fff;
+  text-decoration: none;
+  text-transform: none;
+  font: 500 .875rem "Poppins", sans-serif;
 }
-.projectHome {
-  width: 40vw;
-  height: 42vh;
+
+.featuredProjectLink:hover { border-color: #969696; background: #262626; }
+
+.featuredProjectIcon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #ededed;
+  color: #181818;
 }
-.projectHome > h1 {
+.featuredProjectIcon svg { width: 19px; height: 19px; }
+
+.homeSpotlightIntro h1, .homeSpotlightIntro p {
+  margin: 0;
+  font-weight: 400;
+}
+
+.homeSpotlightIntro h1 {
+  font-size: clamp(1.75rem, 4.7vw, 3.75rem);
+  line-height: 1.13;
+}
+
+.homeSpotlightIntro .homeWelcome, .homeSpotlightIntro .homeSpecialty {
+  font-size: clamp(.95rem, 2.7vw, 2.1875rem);
+  line-height: 1.25;
+}
+
+.homeSpecialty { text-align: center; }
+
+.homeSpotlightIntro strong {
   font-weight: 500;
-  font-size: 30px;
-  margin: 0px;
-  color: white;
 }
 
-.projectHome > a > img {
-  width: 790px;
-  height: 400px;
-  border-radius: 2px;
-
-  --c: #a1a1a1;
-  --b: 1px;
-  --g: 2px;
-
-  padding: calc(var(--g) + var(--b));
-  --_g: #0000 25%, var(--c) 0;
-  background: conic-gradient(
-        from 180deg at top var(--b) right var(--b),
-        var(--_g)
-      )
-      var(--_i, 200%) 0 /200% var(--_i, var(--b)) no-repeat,
-    conic-gradient(at bottom var(--b) left var(--b), var(--_g)) 0
-      var(--_i, 200%) / var(--_i, var(--b)) 200% no-repeat;
-  transition: 0.3s, background-position 0.3s 0.3s;
-  cursor: pointer;
-}
-
-.projectHome > a > img:hover {
-  --_i: 100%;
-  transition: 0.3s, background-size 0.3s 0.3s;
-}
-@media screen and (max-width: 900px) {
-  .titleHome > h1 {
-    font-size: 25px;
-    width: 660px;
-  }
-  .titleHome > h2 {
-    font-size: 50px;
-  }
-  .titleHome > h3 {
-    font-size: 25px;
-  }
-}
-@media screen and (max-width: 750px) {
-  .titleHome > h1 {
-    font-size: 20px;
-    width: 530px;
-  }
-  .titleHome > h2 {
-    font-size: 40px;
-  }
-  .titleHome > h3 {
-    font-size: 20px;
-  }
-}
-@media screen and (max-width: 601px) {
-.titleHome {
-  flex-wrap: wrap;
-}
-.titleHome > h1, .titleHome > h2, .titleHome > h3 {
-  width: 300px;
-}
-
+@media (max-width: 620px) {
+  .homeSpotlightIntro { text-align: center; }
 }

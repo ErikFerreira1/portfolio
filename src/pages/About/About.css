@@ -1,11 +1,16 @@
 .about {
-  width: calc(100% - 70px);
-  min-height: 100vh;
-  margin-left: 70px;
   padding: 70px clamp(24px, 5vw, 80px) 90px;
   box-sizing: border-box;
   font-family: "Poppins", sans-serif;
   color: #fff;
+}
+
+.aboutTitle {
+  margin: 0 0 34px;
+  text-align: center;
+  font-size: clamp(32px, 5vw, 52px);
+  font-weight: 500;
+  text-transform: uppercase;
 }
 
 .profileFrame {
@@ -13,10 +18,10 @@
   height: 156px;
   margin: 0 auto 30px;
   overflow: hidden;
-  border: 1px solid rgba(114, 217, 159, 0.65);
+  border: 1px solid #777;
   border-radius: 50%;
-  background: #111512;
-  box-shadow: 0 0 50px rgba(114, 217, 159, 0.16);
+  background: #121212;
+  box-shadow: 0 0 50px rgba(255, 255, 255, 0.09);
 }
 
 .profileFrame img {
@@ -51,13 +56,13 @@
 }
 
 .technologyHeading > span {
-  color: #72d99f;
+  color: #ddd;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.22em;
 }
 
-.technologyHeading h1 {
+.technologyHeading h3 {
   margin: 5px 0 0;
   font-size: clamp(36px, 5vw, 52px);
   font-weight: 500;
@@ -82,8 +87,8 @@
   border-radius: 18px;
   background: linear-gradient(
     145deg,
-    rgba(20, 25, 23, 0.92),
-    rgba(7, 9, 8, 0.92)
+    rgba(22, 22, 22, 0.92),
+    rgba(8, 8, 8, 0.92)
   );
 }
 
@@ -95,18 +100,18 @@
   width: 160px;
   height: 160px;
   border-radius: 50%;
-  background: rgba(114, 217, 159, 0.08);
+  background: rgba(255, 255, 255, 0.05);
   filter: blur(8px);
 }
 
 .cardNumber {
-  color: #72d99f;
+  color: #ddd;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.18em;
 }
 
-.technologyCard h2 {
+.technologyCard h4 {
   min-height: 58px;
   margin: 8px 0 20px;
   font-size: 23px;
@@ -114,9 +119,9 @@
   line-height: 1.25;
 }
 
-.technologyCard h3 {
+.technologyCard h5 {
   margin: 22px 0 10px;
-  color: #929b97;
+  color: #a3a3a3;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.16em;
@@ -126,7 +131,7 @@
 .cardDescription {
   min-height: 42px;
   margin: -7px 0 20px;
-  color: #929b97;
+  color: #a3a3a3;
   font-size: 13px;
   line-height: 1.6;
 }
@@ -145,7 +150,7 @@
   border: 1px solid rgba(255, 255, 255, 0.09);
   border-radius: 9px;
   background: rgba(255, 255, 255, 0.025);
-  color: #d5d8d6;
+  color: #d8d8d8;
   font-size: 12px;
   transition: border-color 0.2s ease, color 0.2s ease,
     transform 0.2s ease;
@@ -159,75 +164,10 @@
 .skill svg {
   width: 21px;
   height: 21px;
-  color: #72d99f;
+  color: #ddd;
 }
 
-.skill.java:hover,
-.skill.java:hover svg,
-.skill.maven:hover,
-.skill.maven:hover svg {
-  color: #f89820;
-}
-
-.skill.spring:hover,
-.skill.spring:hover svg {
-  color: #6db33f;
-}
-
-.skill.springSecurity:hover,
-.skill.springSecurity:hover svg {
-  color: #6db33f;
-}
-
-.skill.hibernate:hover,
-.skill.hibernate:hover svg {
-  color: #bcae79;
-}
-
-.skill.react:hover,
-.skill.react:hover svg {
-  color: #61dafb;
-}
-
-.skill.postgresql:hover,
-.skill.postgresql:hover svg {
-  color: #4169e1;
-}
-
-.skill.mongodb:hover,
-.skill.mongodb:hover svg {
-  color: #47a248;
-}
-
-.skill.docker:hover,
-.skill.docker:hover svg {
-  color: #2496ed;
-}
-
-.skill.githubActions:hover,
-.skill.githubActions:hover svg {
-  color: #7b9cff;
-}
-
-.skill.swagger:hover,
-.skill.swagger:hover svg {
-  color: #85ea2d;
-}
-
-.skill.junit:hover,
-.skill.junit:hover svg {
-  color: #25a162;
-}
-
-.skill.flyway:hover,
-.skill.flyway:hover svg {
-  color: #cc0200;
-}
-
-.skill.testcontainers:hover,
-.skill.testcontainers:hover svg {
-  color: #2496ed;
-}
+.skill:hover, .skill:hover svg { color: #fff; }
 
 @media screen and (max-width: 1040px) {
   .technologyGrid {
@@ -270,7 +210,7 @@
     padding: 25px;
   }
 
-  .technologyCard h2 {
+  .technologyCard h4 {
     min-height: 0;
   }
 }

@@ -1,11 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect x="3" y="3" width="58" height="58" rx="15" fill="#050706" stroke="#72d99f" stroke-width="3" />
-  <path
-    d="M17 18v28m0-28h14M17 32h12M17 46h14M38 46V18h13M38 32h11"
-    fill="none"
-    stroke="#72d99f"
-    stroke-width="4"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-  />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="8 46 436 436">
+  <defs>
+    <linearGradient id="fold" x1="0" y1="0" x2="1" y2="0.65" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#9b9b9b" />
+      <stop offset="0.36" stop-color="#f3f3f3" />
+      <stop offset="0.73" stop-color="#ececec" />
+      <stop offset="1" stop-color="#a4a4a4" />
+    </linearGradient>
+  </defs>
+  <path fill="url(#fold)" d="M54 268 108 239 134 256 192 294 186 370 65 290Q54 282 54 268Z" />
+  <path fill="#f8f7f3" d="M270 65 323 100 55 277 54 211Q54 200 64 193Z" />
+  <path fill="#eeedea" d="M255 180V224Q255 231 248 236L172 284 134 256Z" />
+  <path fill="#f8f7f3" d="M185 465V322Q185 305 202 294L340 203Q345 200 351 205L397 235 256 328V358L342 304V333Q342 343 334 349L256 399V419Z" />
 </svg>
