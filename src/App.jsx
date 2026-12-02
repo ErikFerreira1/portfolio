@@ -59,6 +59,7 @@ export default function App() {
           </div>
         </div>
         <a className="contactTop" href="#inicio">Voltar ao início <BiUpArrowAlt aria-hidden="true" /></a>
+        <p className="planetCredits">Texturas: <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noreferrer">Solar System Scope</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a> · adaptadas</p>
       </footer>
     </>
   );

@@ -1,0 +1,7 @@
+Mars, Jupiter, Saturn and Saturn ring maps: Solar System Scope / INOVE.
+Source: https://www.solarsystemscope.com/textures/
+License: Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+Modified: planet maps resized to 1024 × 512; ring map resized to 1024 × 1; converted to WebP.
+
+Rendering: Three.js r170, MIT license (see ../../vendor/three/LICENSE).
