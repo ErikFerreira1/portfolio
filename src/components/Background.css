@@ -18,3 +18,48 @@
 
 .planetCredits { margin: 12px 0 0; text-align: center; color: #7d8390; font-size: .65rem; }
 .portfolioContact .planetCredits a { display: inline; min-height: 0; color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+.portfolioContent[inert] { visibility: hidden; }
+.portfolioLoading {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  background: #000;
+  color: #c5c5c5;
+  font: 400 .85rem "Poppins", sans-serif;
+  letter-spacing: .06em;
+}
+.portfolioLoadingOrbit {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  border: 1px solid #303030;
+  border-radius: 50%;
+  animation: loadingOrbit 1.6s linear infinite;
+}
+.portfolioLoadingOrbit::before {
+  content: '';
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  top: -4px;
+  left: calc(50% - 3.5px);
+  background: #e0e0e0;
+  border-radius: 50%;
+}
+.portfolioLoadingOrbit::after {
+  content: '';
+  position: absolute;
+  inset: 16px;
+  border-radius: 50%;
+  background: #797979;
+}
+@keyframes loadingOrbit { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .portfolioLoadingOrbit { animation: none; }
+}

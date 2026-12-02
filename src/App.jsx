@@ -1,4 +1,4 @@
-import { useLayoutEffect } from "react";
+import { useLayoutEffect, useState } from "react";
 import { BiEnvelope, BiLogoGithub, BiLogoLinkedin, BiUpArrowAlt } from "react-icons/bi";
 import Navbar from "./pages/Navbar/Navbar.jsx";
 import Background from "./components/Background.jsx";
@@ -14,6 +14,7 @@ const previousSections = {
 };
 
 export default function App() {
+  const [loading, setLoading] = useState(true);
   useLayoutEffect(() => {
     function restorePreviousSection() {
       const previousSection = previousSections[window.location.hash.toLowerCase()];
@@ -33,7 +34,8 @@ export default function App() {
 
   return (
     <>
-      <Background />
+      <Background onLoadingChange={setLoading} />
+      <div className="portfolioContent" inert={loading ? "" : undefined} aria-hidden={loading || undefined}>
       <Navbar />
       <main>
         <Home />
@@ -61,6 +63,7 @@ export default function App() {
         <a className="contactTop" href="#inicio">Voltar ao início <BiUpArrowAlt aria-hidden="true" /></a>
         <p className="planetCredits">Texturas: <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noreferrer">Solar System Scope</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a> · adaptadas</p>
       </footer>
+      </div>
     </>
   );
 }

@@ -1,7 +1,8 @@
-import { useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import PropTypes from 'prop-types';
 import './Background.css';
 
-const PlanetBackground = () => {
+const PlanetBackground = ({ onReady, onError }) => {
   const canvasRef = useRef(null);
 
   useEffect(() => {
@@ -19,7 +20,7 @@ const PlanetBackground = () => {
       try {
         renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false, powerPreference: 'low-power' });
       } catch {
-        // The CSS starfield remains available without WebGL.
+        onError();
         return;
       }
       renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -46,7 +47,8 @@ const PlanetBackground = () => {
 
       const textures = [];
       const bodies = [];
-      const loader = new THREE.TextureLoader();
+      const manager = new THREE.LoadingManager();
+      const loader = new THREE.TextureLoader(manager);
       const sphere = new THREE.SphereGeometry(1, compact ? 32 : 48, compact ? 20 : 32);
       let frame = 0;
       let lastTime = 0;
@@ -217,6 +219,7 @@ const PlanetBackground = () => {
         event.preventDefault();
         lost = true;
         updatePlayback();
+        onError();
       }
       function contextRestored() {
         lost = false;
@@ -249,23 +252,78 @@ const PlanetBackground = () => {
         renderer.dispose();
         renderer.forceContextLoss();
       };
+      manager.onError = () => { if (!disposed) onError(); };
+      manager.onLoad = async () => {
+        if (disposed || lost) return;
+        try {
+          // Ready means all four textures and the first rendered scene are usable.
+          await renderer.compileAsync(scene, camera);
+          if (disposed || lost) return;
+          render();
+          onReady();
+          updatePlayback();
+        } catch {
+          if (!disposed) onError();
+        }
+      };
       resize();
-      updatePlayback();
     }
     setup().catch(error => {
-      cleanup();
+      if (disposed) return;
+      onError();
       console.warn('O fundo 3D não pôde ser carregado.', error);
     });
     return () => { disposed = true; cleanup(); };
-  }, []);
+  }, [onReady, onError]);
 
   return <canvas ref={canvasRef} className="background-canvas" />;
 };
 
-export default function Background() {
+PlanetBackground.propTypes = {
+  onReady: PropTypes.func.isRequired,
+  onError: PropTypes.func.isRequired,
+};
+
+export default function Background({ onLoadingChange }) {
+  const [status, setStatus] = useState('loading');
+  const deadline = useRef(performance.now() + 5000);
+  const ready = useCallback(() => {
+    setStatus(current => current === 'loading'
+      ? (performance.now() < deadline.current ? 'ready' : 'fallback')
+      : current);
+  }, []);
+  const fallback = useCallback(() => setStatus('fallback'), []);
+
+  useEffect(() => {
+    if (status !== 'loading') return;
+    const timeout = window.setTimeout(fallback, Math.max(0, deadline.current - performance.now()));
+    return () => window.clearTimeout(timeout);
+  }, [status, fallback]);
+
+  useEffect(() => {
+    if (status !== 'loading') return;
+    const previousOverflow = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = 'hidden';
+    return () => { document.documentElement.style.overflow = previousOverflow; };
+  }, [status]);
+
+  useEffect(() => {
+    onLoadingChange(status === 'loading');
+  }, [status, onLoadingChange]);
+
   return (
-    <div className="spaceBackground" aria-hidden="true">
-      <PlanetBackground />
-    </div>
+    <>
+      <div className="spaceBackground" aria-hidden="true" data-state={status}>
+        {status !== 'fallback' && <PlanetBackground onReady={ready} onError={fallback} />}
+      </div>
+      {status === 'loading' && (
+        <div className="portfolioLoading" role="status" aria-live="polite">
+          <span className="portfolioLoadingOrbit" aria-hidden="true" />
+          <span>Carregando portfólio</span>
+        </div>
+      )}
+    </>
   );
 }
+
+Background.propTypes = { onLoadingChange: PropTypes.func.isRequired };
